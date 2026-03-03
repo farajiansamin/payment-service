@@ -22,18 +22,18 @@ spec:
             - containerPort: 3001
           resources:
             requests:
-              memory: "128Mi"
+              memory: "256Mi"
               cpu: "100m"
             limits:
-              memory: "256Mi"   # <-- bumped from 128Mi in this release (PR #12)
+              memory: "512Mi"
               cpu: "500m"
           env:
             - name: PORT
               value: "3001"
             - name: PAYMENT_TIMEOUT_MS
-              value: "5000"
+              value: "10000"
             - name: DB_POOL_MAX
-              value: "10"
+              value: "20"
           livenessProbe:
             httpGet:
               path: /health
